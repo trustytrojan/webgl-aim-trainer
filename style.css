@@ -1,0 +1,144 @@
+html,
+body {
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	background: #0a0c10;
+	color: #e6e9f0;
+	font-family: "Segoe UI", sans-serif;
+}
+
+#ui {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	background: rgba(15, 18, 26, 0.8);
+	border: 1px solid #2a2f3a;
+	border-radius: 8px;
+	padding: 10px 12px;
+	backdrop-filter: blur(4px);
+}
+
+#ui.collapsed #panelBody {
+	display: none;
+}
+
+#ui label {
+	font-size: 12px;
+	color: #cdd3de;
+	margin-right: 4px;
+}
+
+#ui select,
+#ui input {
+	background: #131722;
+	color: #e6e9f0;
+	border: 1px solid #2f3644;
+	border-radius: 4px;
+	padding: 4px 6px;
+	margin-right: 8px;
+}
+
+#ui button {
+	background: #2f7ded;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	padding: 6px 10px;
+	cursor: pointer;
+}
+
+#ui button:hover {
+	background: #4790ff;
+}
+
+#crosshair {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	width: 24px;
+	height: 24px;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+#crosshair:before,
+#crosshair:after {
+	content: "";
+	position: absolute;
+	background: var(--crosshair-color, #f7f7f7);
+}
+
+#crosshair:before {
+	left: 50%;
+	top: 0;
+	width: 2px;
+	height: 100%;
+	transform: translateX(-50%);
+}
+
+#crosshair:after {
+	top: 50%;
+	left: 0;
+	height: 2px;
+	width: 100%;
+	transform: translateY(-50%);
+}
+
+/* Crosshair Variants */
+#crosshair.dot:before,
+#crosshair.dot:after {
+	display: none;
+}
+
+#crosshair.dot {
+	background: var(--crosshair-color, #f7f7f7);
+	border-radius: 50%;
+}
+
+#crosshair.circle:before,
+#crosshair.circle:after {
+	display: none;
+}
+
+#crosshair.circle {
+	border: 2px solid var(--crosshair-color, #f7f7f7);
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+
+#crosshair.circle-dot {
+	border: 2px solid var(--crosshair-color, #f7f7f7);
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+
+#crosshair.circle-dot:before {
+	display: block;
+	height: 4px;
+	width: 4px;
+	top: 50%;
+	left: 50%;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+}
+
+#crosshair.circle-dot:after {
+	display: none;
+}
+
+#crosshair.square:before,
+#crosshair.square:after {
+	display: none;
+}
+
+#crosshair.square {
+	border: 2px solid var(--crosshair-color, #f7f7f7);
+	box-sizing: border-box;
+}
+
+#stats {
+	font-size: 12px;
+	margin-top: 6px;
+	color: #9fb3d1;
+}
